@@ -1,89 +1,159 @@
 <!doctype html>
+
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f4ef" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#f5f4ef" name="theme-color" />
     <meta
-      name="description"
       content="Lester Lerios — front-end developer building practical web experiences. Explore selected projects, skills, and background."
+      name="description"
     />
-    <meta property="og:title" content="Lester Lerios — Front-end Developer" />
+    <meta content="Lester Lerios — Front-end Developer" property="og:title" />
     <meta
-      property="og:description"
       content="Selected web projects and a little about the developer behind them."
+      property="og:description"
     />
-    <title>Lester Lerios — Front-end Developer</title>
+    <title>Lester Lerios</title>
     <link
-      rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f2b24'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='bold' font-size='28' fill='white'%3ELL%3C/text%3E%3C/svg%3E"
+      rel="icon"
     />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="main.js" defer></script>
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("ll-portfolio-theme");
+          const systemDark = window.matchMedia(
+            "(prefers-color-scheme: dark)",
+          ).matches;
+          document.documentElement.dataset.theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : systemDark
+                ? "dark"
+                : "light";
+        } catch {
+          document.documentElement.dataset.theme = window.matchMedia(
+            "(prefers-color-scheme: dark)",
+          ).matches
+            ? "dark"
+            : "light";
+        }
+      })();
+    </script>
+    <link href="styles.css" rel="stylesheet" />
+    <script defer="" src="main.js"></script>
   </head>
-
   <!--MAIN BODY-->
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <!--HEADER -->
     <header class="site-header" id="top">
       <div class="shell header-inner">
-        <a href="#top" class="wordmark" aria-label="Lester Lerios, back to top"
+        <a aria-label="Lester Lerios, back to top" class="wordmark" href="#top"
           >L<span class="wordmark-dot">.</span>L
           <span class="wordmark-descriptor">/ Portfolio</span></a
         >
-        <nav class="desktop-nav" aria-label="Main navigation">
+        <nav aria-label="Main navigation" class="desktop-nav">
           <a href="#work">Work</a><a href="#about">About</a
-          ><a href="#education">Education</a>
+          ><a href="#education">Education</a><a href="#contact">Contact</a>
         </nav>
-        <a class="header-contact" href="mailto:lester.lerios.19@gmail.com"
-          >Let's talk <span aria-hidden="true">↗</span></a
-        >
-        <button
-          class="menu-toggle"
-          id="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-          aria-label="Open menu"
-        >
-          <span></span><span></span>
-        </button>
-      </div>
+        <div class="header-actions">
+          <button
+            aria-label="Toggle light and dark theme"
+            aria-pressed="false"
+            class="theme-toggle"
+            id="theme-toggle"
+            title="Toggle theme"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="theme-moon"
+              fill="none"
+              height="19"
+              stroke="currentColor"
+              stroke-width="1.8"
+              viewbox="0 0 24 24"
+              width="19"
+            >
+              <path
+                d="M20.1 15.6A8.6 8.6 0 0 1 8.4 3.9 8.8 8.8 0 1 0 20.1 15.6Z"
+              ></path>
+            </svg>
+            <svg
+              aria-hidden="true"
+              class="theme-sun"
+              fill="none"
+              height="19"
+              stroke="currentColor"
+              stroke-width="1.8"
+              viewbox="0 0 24 24"
+              width="19"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path
+                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+              ></path>
+            </svg>
+          </button>
 
+          <button
+            aria-controls="mobile-nav"
+            aria-expanded="false"
+            aria-label="Open menu"
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
       <!-- Mobile Navigation -->
       <nav
-        class="mobile-nav"
-        id="mobile-nav"
         aria-label="Mobile navigation"
-        hidden
+        class="mobile-nav"
+        hidden=""
+        id="mobile-nav"
       >
         <a href="#work">Work</a><a href="#about">About</a
-        ><a href="#education">Education</a
-        ><a href="mailto:lester.lerios.19@gmail.com">Contact ↗</a>
+        ><a href="#education">Education</a><a href="#contact">Contact</a>
+        <a
+          href="assets/Lester-Lerios-Resume.pdf"
+          rel="noopener noreferrer"
+          target="_blank"
+          >View resume</a
+        >
       </nav>
     </header>
     <!--END HEADER-->
-
     <!-- MAIN CONTENT -->
     <main id="main">
       <!-- HERO SECTION -->
-      <section class="hero shell" aria-labelledby="hero-title">
+      <section aria-labelledby="hero-title" class="hero shell">
         <!--Hero Main Title-->
-        <div class="hero-main">
+        <div class="hero-main" data-reveal="">
           <p class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span> Open to
+            <span aria-hidden="true" class="status-dot"></span> Open to
             conversations and opportunities
           </p>
           <h1 id="hero-title">Growing<br /><em>and Learning.</em></h1>
           <p class="hero-lead">
-            Hi, I'm <strong>Lester Lerios</strong> a student web developer that
-            still learning and interested in the details that make websites
-            easier, clearer, and more enjoyable to use.
+            Hi, I'm <strong>Lester Lerios</strong>, a student web developer who
+            enjoys learning and refining the details that make websites easier,
+            clearer, and more enjoyable to use.
           </p>
           <div class="hero-actions">
             <a class="button button-solid" href="#work"
               >Explore my work <span aria-hidden="true">↘</span></a
+            >
+            <a
+              class="button button-outline"
+              href="assets/Lester-Lerios-Resume.pdf"
+              rel="noopener noreferrer"
+              target="_blank"
+              >View resume </a
             >
           </div>
           <div class="hero-footnote">
@@ -91,16 +161,15 @@
             ><span>HTML / CSS / JavaScript / React</span>
           </div>
         </div>
-
         <!--Hero Image Visual-->
-        <div class="hero-visual">
+        <div class="hero-visual" data-reveal="">
           <div class="portrait-stage">
             <span class="portrait-index">LL</span>
             <img
-              src="Images/gray-teter-removebg-preview.png"
               alt="Portrait of Lester Lerios"
-              fetchpriority="high"
               data-fallback="Portrait unavailable"
+              fetchpriority="high"
+              src="Images/gray-teter-removebg-preview.png"
             />
             <span class="portrait-caption"
               >BUILDING FOR THE WEB<br />AND LEARNING EVERY DAY.</span
@@ -109,15 +178,14 @@
         </div>
       </section>
       <!--END HERO SECTION-->
-
       <!--WORK SECTION-->
       <section
+        aria-labelledby="work-heading"
         class="section work-section"
         id="work"
-        aria-labelledby="work-heading"
       >
         <div class="shell">
-          <div class="section-heading">
+          <div class="section-heading" data-reveal="">
             <div>
               <p class="eyebrow">SELECTED WORK</p>
               <h2 id="work-heading">
@@ -130,28 +198,28 @@
             </p>
           </div>
           <!-- Filter Buttons -->
-          <div class="filter-row" role="group" aria-label="Filter projects">
+          <div aria-label="Filter projects" class="filter-row" role="group">
             <button
-              type="button"
+              aria-pressed="true"
               class="filter is-active"
               data-filter="all"
-              aria-pressed="true"
+              type="button"
             >
               All projects <span>6</span></button
             ><button
-              type="button"
+              aria-pressed="false"
               class="filter"
               data-filter="react"
-              aria-pressed="false"
-            >
-              React <span>3</span></button
-            ><button
               type="button"
+            >
+              React <span>4</span></button
+            ><button
+              aria-pressed="false"
               class="filter"
               data-filter="javascript"
-              aria-pressed="false"
+              type="button"
             >
-              JavaScript <span>3</span>
+              JavaScript <span>2</span>
             </button>
           </div>
           <div class="project-grid" id="project-grid">
@@ -160,19 +228,21 @@
               class="project-card project-feature"
               data-category="react"
               data-project="recipe"
+              data-reveal=""
+              style="--reveal-delay: 0ms"
             >
               <button
+                aria-label="Live preview of Recipe Finder"
                 class="project-open"
                 type="button"
-                aria-label="View details for Recipe Finder"
               >
                 <span class="project-media"
                   ><img
-                    src="Images/recipefinder.png"
                     alt="Screenshot of Recipe Finder"
-                    loading="lazy"
                     data-fallback="Screenshot unavailable"
-                  /><span class="image-action" aria-hidden="true">↗</span></span
+                    loading="lazy"
+                    src="Images/recipefinder.png"
+                  /><span aria-hidden="true" class="image-action">↗</span></span
                 ><span class="project-meta"
                   ><span class="project-number">1. REACT</span
                   ><span class="project-year">Web application</span></span
@@ -183,25 +253,26 @@
                 >
               </button>
             </article>
-
             <!-- Globo News -->
             <article
               class="project-card"
               data-category="react"
               data-project="globo"
+              data-reveal=""
+              style="--reveal-delay: 85ms"
             >
               <button
+                aria-label="Live preview of Globo News"
                 class="project-open"
                 type="button"
-                aria-label="View details for Globo News"
               >
                 <span class="project-media"
                   ><img
-                    src="Images/globonews.png"
                     alt="Screenshot of Globo News"
-                    loading="lazy"
                     data-fallback="Screenshot unavailable"
-                  /><span class="image-action" aria-hidden="true">↗</span></span
+                    loading="lazy"
+                    src="Images/globonews.png"
+                  /><span aria-hidden="true" class="image-action">↗</span></span
                 ><span class="project-meta"
                   ><span class="project-number">2. REACT</span
                   ><span class="project-year">News interface</span></span
@@ -211,25 +282,26 @@
                 >
               </button>
             </article>
-
             <!-- Bussin -->
             <article
               class="project-card"
               data-category="javascript"
               data-project="bussin"
+              data-reveal=""
+              style="--reveal-delay: 0ms"
             >
               <button
+                aria-label="Live preview of Bussin"
                 class="project-open"
                 type="button"
-                aria-label="View details for Bussin"
               >
                 <span class="project-media"
                   ><img
-                    src="Images/bussin.png"
                     alt="Screenshot of Bussin"
-                    loading="lazy"
                     data-fallback="Screenshot unavailable"
-                  /><span class="image-action" aria-hidden="true">↗</span></span
+                    loading="lazy"
+                    src="Images/bussin.png"
+                  /><span aria-hidden="true" class="image-action">↗</span></span
                 ><span class="project-meta"
                   ><span class="project-number">3. JAVASCRIPT</span
                   ><span class="project-year">Web project</span></span
@@ -240,25 +312,26 @@
                 >
               </button>
             </article>
-
             <!-- Weather App -->
             <article
               class="project-card"
               data-category="javascript"
               data-project="weather"
+              data-reveal=""
+              style="--reveal-delay: 85ms"
             >
               <button
+                aria-label="Live preview of Weather App"
                 class="project-open"
                 type="button"
-                aria-label="View details for Weather App"
               >
                 <span class="project-media"
                   ><img
-                    src="Images/weatherapp.png"
                     alt="Screenshot of Weather App"
-                    loading="lazy"
                     data-fallback="Screenshot unavailable"
-                  /><span class="image-action" aria-hidden="true">↗</span></span
+                    loading="lazy"
+                    src="Images/weatherapp.png"
+                  /><span aria-hidden="true" class="image-action">↗</span></span
                 ><span class="project-meta"
                   ><span class="project-number">4. JAVASCRIPT</span
                   ><span class="project-year">API project</span></span
@@ -269,25 +342,26 @@
                 >
               </button>
             </article>
-
             <!-- Bugtong Game -->
             <article
               class="project-card"
               data-category="react"
               data-project="bugtong"
+              data-reveal=""
+              style="--reveal-delay: 0ms"
             >
               <button
+                aria-label="Live preview of Bugtong Game"
                 class="project-open"
                 type="button"
-                aria-label="View details for Bugtong Game"
               >
                 <span class="project-media"
                   ><img
-                    src="Images/bugtonggame.png"
                     alt="Screenshot of Bugtong Game"
-                    loading="lazy"
                     data-fallback="Screenshot unavailable"
-                  /><span class="image-action" aria-hidden="true">↗</span></span
+                    loading="lazy"
+                    src="Images/bugtonggame.png"
+                  /><span aria-hidden="true" class="image-action">↗</span></span
                 ><span class="project-meta"
                   ><span class="project-number">5. REACT</span
                   ><span class="project-year">Interactive game</span></span
@@ -297,68 +371,71 @@
                 >
               </button>
             </article>
-
             <!-- To-Do List -->
             <article
               class="project-card"
-              data-category="javascript"
-              data-project="todo"
+              data-category="react"
+              data-project="tasktervity"
+              data-reveal=""
+              style="--reveal-delay: 85ms"
             >
               <button
+                aria-label="Live preview of Tasktervity"
                 class="project-open"
                 type="button"
-                aria-label="View details for To-Do List"
               >
                 <span class="project-media"
                   ><img
-                    src="Images/todolist.png"
-                    alt="Screenshot of To-Do List"
-                    loading="lazy"
+                    alt="Screenshot of Tasktervity project management application"
                     data-fallback="Screenshot unavailable"
-                  /><span class="image-action" aria-hidden="true">↗</span></span
-                ><span class="project-meta"
-                  ><span class="project-number">6. JAVASCRIPT</span
-                  ><span class="project-year">Productivity tool</span></span
-                ><span class="project-title">To-Do List </span
-                ><span class="project-description"
-                  >A straightforward task list built with JavaScript and
-                  jQuery.</span
+                    loading="lazy"
+                    src="Images/tasktervity-cover.png"
+                  /><span aria-hidden="true" class="image-action">↗</span></span
+                >
+                <span class="project-meta"
+                  ><span class="project-number">6. REACT</span
+                  ><span class="project-year">Project management</span></span
+                >
+                <span class="project-title">Tasktervity</span>
+                <span class="project-description"
+                  >A responsive React project and task management app with
+                  Kanban boards, collaboration, activity tracking and
+                  customizable profiles.</span
                 >
               </button>
             </article>
           </div>
-          <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-state" hidden="" id="empty-state">
             <p>No projects found in this category.</p>
-            <button type="button" class="text-link" id="reset-filter">
+            <button class="text-link" id="reset-filter" type="button">
               Show all projects ↗
             </button>
           </div>
         </div>
       </section>
       <!--END WORK SECTION-->
-
       <!--ABOUT SECTION-->
       <section
+        aria-labelledby="about-heading"
         class="section about-section"
         id="about"
-        aria-labelledby="about-heading"
       >
         <div class="shell about-grid">
-          <div>
+          <div data-reveal="">
             <p class="eyebrow">ABOUT ME</p>
             <h2 id="about-heading">
               Curious by default.<br /><em>Always improving.</em>
             </h2>
             <div class="about-photo">
               <img
-                src="Images/about_lester.png"
                 alt="Lester Lerios"
-                loading="lazy"
                 data-fallback="Photo unavailable"
+                loading="lazy"
+                src="Images/about_lester.png"
               />
             </div>
           </div>
-          <div class="about-copy">
+          <div class="about-copy" data-reveal="">
             <p class="about-large">Learning Basics is Essential in Coding.</p>
             <p>
               I'm Lester P. Lerios, an aspiring web developer with a focus on
@@ -374,32 +451,50 @@
               time, and reading. Each project is an opportunity to practice what
               I know and learn what I don't.
             </p>
-            <div class="skills">
-              <h3>Tools I've worked with</h3>
-              <ul>
-                <li>HTML &amp; CSS</li>
-                <li>JavaScript</li>
-                <li>React</li>
-                <li>jQuery</li>
-                <li>JSON &amp; APIs</li>
-                <li>Git &amp; GitHub</li>
-                <li>PHP</li>
-                <li>MySQL</li>
-              </ul>
+            <div class="skills" id="skills">
+              <h3>Tools &amp; technologies</h3>
+              <div class="skill-groups">
+                <div class="skill-group">
+                  <h4>Frontend</h4>
+                  <ul>
+                    <li>HTML &amp; CSS</li>
+                    <li>JavaScript</li>
+                    <li>React</li>
+                    <li>jQuery</li>
+                  </ul>
+                </div>
+                <div class="skill-group">
+                  <h4>Backend &amp; databases</h4>
+                  <ul>
+                    <li>PHP</li>
+                    <li>MySQL</li>
+                    <li>JSON &amp; APIs</li>
+                  </ul>
+                </div>
+                <div class="skill-group">
+                  <h4>Tools &amp; cloud hosting</h4>
+                  <ul>
+                    <li>Git &amp; GitHub</li>
+                    <li>Aiven</li>
+                    <li>Render</li>
+                    <li>Cloudflare</li>
+                    <li>Vercel</li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
       <!--END ABOUT SECTION-->
-
       <!--EDUCATION SECTION-->
       <section
+        aria-labelledby="education-heading"
         class="section education-section"
         id="education"
-        aria-labelledby="education-heading"
       >
         <div class="shell">
-          <div class="section-heading">
+          <div class="section-heading" data-reveal="">
             <div>
               <p class="eyebrow">BACKGROUND</p>
               <h2 id="education-heading">
@@ -411,7 +506,7 @@
             </p>
           </div>
           <ol class="education-list">
-            <li>
+            <li data-reveal="">
               <div class="edu-years">2023 — PRESENT</div>
               <div class="edu-detail">
                 <h3>
@@ -423,60 +518,59 @@
                 </p>
               </div>
               <img
-                src="Images/MSTIP.png"
                 alt="MSTIP school logo"
-                loading="lazy"
                 data-fallback="Logo unavailable"
+                loading="lazy"
+                src="Images/MSTIP.png"
               />
             </li>
-            <li>
+            <li data-reveal="">
               <div class="edu-years">2020 — 2022</div>
               <div class="edu-detail">
                 <h3>Philippine Christian University</h3>
                 <p>Created my first website | Honor student</p>
               </div>
               <img
-                src="Images/PCU.png"
                 alt="Philippine Christian University logo"
-                loading="lazy"
                 data-fallback="Logo unavailable"
+                loading="lazy"
+                src="Images/PCU.png"
               />
             </li>
-            <li>
+            <li data-reveal="">
               <div class="edu-years">2016 — 2020</div>
               <div class="edu-detail">
                 <h3>Araullo High School</h3>
                 <p>Secondary education</p>
               </div>
               <img
-                src="Images/AHS.png"
                 alt="Araullo High School logo"
-                loading="lazy"
                 data-fallback="Logo unavailable"
+                loading="lazy"
+                src="Images/AHS.png"
               />
             </li>
-            <li>
+            <li data-reveal="">
               <div class="edu-years">2009 — 2016</div>
               <div class="edu-detail">
                 <h3>Justo Lukban Elementary School</h3>
                 <p>Honor student | Top 10 in Grade 6 Mathematics</p>
               </div>
               <img
-                src="Images/JLES.png"
                 alt="Justo Lukban Elementary School logo"
-                loading="lazy"
                 data-fallback="Logo unavailable"
+                loading="lazy"
+                src="Images/JLES.png"
               />
             </li>
           </ol>
         </div>
       </section>
       <!--END EDUCATION SECTION-->
-
       <!--CONTACT SECTION-->
       <section class="contact-section" id="contact">
         <div class="shell contact-inner">
-          <div>
+          <div data-reveal="">
             <p class="eyebrow">GET IN TOUCH</p>
             <h2>Have something<br /><em>in mind?</em></h2>
             <p>
@@ -484,62 +578,140 @@
               and opportunities to grow.
             </p>
           </div>
-          <a class="contact-email" href="mailto:lester.lerios.19@gmail.com"
-            >Send me an email <span aria-hidden="true">↗</span></a
-          >
+          <div class="contact-ways" data-reveal="">
+            <a class="contact-email" href="mailto:lester.lerios.19@gmail.com"
+              >lester.lerios.19@gmail.com </a
+            >
+            <button
+              aria-describedby="copy-feedback"
+              class="copy-email"
+              id="copy-email"
+              type="button"
+            >
+              Copy email <span aria-hidden="true">⧉</span>
+            </button>
+
+            <span
+              aria-live="polite"
+              class="copy-feedback"
+              id="copy-feedback"
+              role="status"
+            ></span>
+
+            <div aria-label="Social profiles" class="social-links">
+              <a
+                aria-label="GitHub profile, opens in new tab"
+                class="social-link"
+                href="https://github.com/teter-21"
+                rel="noopener noreferrer"
+                target="_blank"
+                ><span class="social-icon"
+                  ><img
+                    alt=""
+                    loading="lazy"
+                    src="Images/social-github.png" /></span>
+                </a>
+              <a
+                aria-label="LinkedIn profile, opens in new tab"
+                class="social-link"
+                href="https://www.linkedin.com/in/lester-lerios-79a725369"
+                rel="noopener noreferrer"
+                target="_blank"
+                ><span class="social-icon"
+                  ><img
+                    alt=""
+                    loading="lazy"
+                    src="Images/social-linkedin.png" />
+               </a>
+              <a
+                aria-label="Facebook profile, opens in new tab"
+                class="social-link"
+                href="https://www.facebook.com/teter.11001"
+                rel="noopener noreferrer"
+                target="_blank"
+                ><span class="social-icon"
+                  ><img
+                    alt=""
+                    loading="lazy"
+                    src="Images/social-facebook.png" /></span>
+                </a>
+            </div>
+          </div>
         </div>
       </section>
       <!--END CONTACT SECTION-->
     </main>
     <!--END MAIN CONTENT-->
-
     <!--FOOTER SECTION-->
     <footer class="site-footer">
       <div class="shell footer-inner">
         <span>© <span id="year">2026</span> Lester Lerios</span
         ><span>Designed and built with care.</span
-        ><a href="#top">Back to top ↑</a>
+        >
       </div>
     </footer>
     <!--END FOOTER SECTION-->
-
     <!-- MODAL FOR PROJECT DETAILS -->
     <dialog
+      aria-labelledby="dialog-title"
       class="project-dialog"
       id="project-dialog"
-      aria-labelledby="dialog-title"
     >
       <div class="dialog-top">
-        <span class="eyebrow">PROJECT DETAILS</span
-        ><button
-          type="button"
-          class="dialog-close"
-          id="dialog-close"
-          aria-label="Close project details"
-        >
-          ✕
-        </button>
-      </div>
-
-      <div class="dialog-content">
-        <div class="dialog-image-wrap">
-          <img id="dialog-image" alt="" src="Images/recipefinder.png" />
+        <div class="dialog-heading">
+          <span class="eyebrow">LIVE PROJECT PREVIEW</span>
+          <h2 id="dialog-title">Project preview</h2>
         </div>
-        <div class="dialog-body">
-          <p class="eyebrow" id="dialog-kind"></p>
-          <h2 id="dialog-title"></h2>
-          <p id="dialog-description"></p>
-          <h3>Built with</h3>
-          <div id="dialog-tags" class="dialog-tags"></div>
-          <p class="dialog-note">
-            <a
-              href="#"
-              id="dialog-link"
-              target="_blank"
-              rel="noopener noreferrer"
-              >View project ↗</a
-            >
-          </p>
+        <div class="dialog-actions">
+          <a
+            class="dialog-external"
+            href="#"
+            id="dialog-link"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Open in new tab </a
+          >
+          <button
+            aria-label="Close project preview"
+            class="dialog-close"
+            id="dialog-close"
+            type="button"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+      <div class="dialog-frame-wrap">
+        <div class="dialog-loading" id="dialog-loading" role="status">
+          <span aria-hidden="true" class="loading-spinner"></span> Loading live
+          preview…
+        </div>
+        <iframe
+          allow="fullscreen"
+          id="dialog-frame"
+          loading="eager"
+          referrerpolicy="strict-origin-when-cross-origin"
+          tabindex="0"
+          title="Live project preview"
+        ></iframe>
+      </div>
+      <div class="dialog-preview-footer">
+        <p id="dialog-fallback">
+          Some hosts block embedded previews. If the page stays blank,
+          <a
+            id="dialog-fallback-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            >open the project directly ↗</a
+          >.
+        </p>
+        <div class="dialog-project-info">
+          <div>
+            <span class="eyebrow" id="dialog-kind"></span>
+            <p id="dialog-description"></p>
+          </div>
+          <div class="dialog-tags" id="dialog-tags"></div>
         </div>
       </div>
     </dialog>
