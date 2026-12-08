@@ -509,46 +509,97 @@ h2 {
   color: var(--ink);
   background: var(--paper);
 }
+/* ================================
+   EDUCATION SECTION
+   Alternating image and text layout
+================================ */
+
 .education-section {
   background: var(--paper);
 }
+
 .education-list {
-  padding: 0;
-  margin: 0;
   list-style: none;
-  border-top: 1px solid var(--line);
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  padding: 0;
 }
+
 .education-list li {
   display: grid;
-  grid-template-columns: 180px 1fr 65px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: 35px;
-  min-height: 142px;
-  padding: 24px 3px;
-  border-bottom: 1px solid var(--line);
+  gap: clamp(30px, 6vw, 98px);
+  min-height: 345px;
+  padding: 22px 0;
 }
+
+/* Education information */
+.edu-copy {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+  width: min(100%, 355px);
+  min-width: 0;
+}
+
 .edu-years {
-  font-size: 12px;
-  letter-spacing: 0.07em;
+  margin: 0 0 13px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
   color: var(--accent);
   font-weight: 750;
 }
+
 .edu-detail h3 {
-  font-size: 20px;
-  font-weight: 720;
-  letter-spacing: -0.03em;
-  margin: 0 0 9px;
+  margin: 0 0 11px;
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 730;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
 }
+
 .edu-detail p {
-  font-size: 13px;
-  color: var(--muted);
+  max-width: 345px;
   margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
 }
+
+/* School photos */
+.edu-photo {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: min(100%, 246px);
+  aspect-ratio: 320 / 420;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
 .education-list img {
-  width: 60px;
-  height: 60px;
-  object-fit: contain;
-  filter: grayscale(100%);
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.edu-photo:hover img {
+  transform: scale(1.035);
+}
+
+/* Alternate text and image */
+.education-entry:nth-child(even) .edu-photo {
+  grid-column: 1;
+}
+
+.education-entry:nth-child(even) .edu-copy {
+  grid-column: 2;
 }
 .contact-section {
   background: var(--deep);
@@ -666,8 +717,11 @@ h2 {
     gap: 45px;
   }
   .education-list li {
-    grid-template-columns: 130px 1fr 52px;
-    gap: 20px;
+    min-height: 300px;
+    gap: 30px;
+  }
+  .edu-photo {
+    width: min(100%, 215px);
   }
 }
 @media (max-width: 680px) {
@@ -769,20 +823,37 @@ h2 {
   .about-copy {
     padding-top: 25px;
   }
+  /* Responsive education layout */
   .education-list li {
-    grid-template-columns: 1fr 44px;
-    gap: 10px;
-    min-height: 125px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 4vw, 24px);
+    min-height: 200px;
+    padding: 14px 0;
   }
+
+  .edu-copy {
+    width: 100%;
+  }
+
+  .edu-photo {
+    width: min(100%, 176px);
+  }
+
   .edu-years {
-    grid-column: 1/-1;
+    font-size: 9px;
+    margin-bottom: 8px;
+    letter-spacing: 0.06em;
   }
+
   .edu-detail h3 {
-    font-size: 17px;
+    font-size: clamp(13px, 3.6vw, 17px);
+    line-height: 1.25;
+    margin-bottom: 7px;
   }
-  .education-list img {
-    width: 44px;
-    height: 44px;
+
+  .edu-detail p {
+    font-size: 11px;
+    line-height: 1.5;
   }
   .contact-section {
     padding: 72px 0;
