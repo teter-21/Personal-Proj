@@ -50,6 +50,22 @@ const projects = Object.freeze({
     tags: ["React", "JavaScript", "CSS", "Render"],
     link: "https://project-management-sysv1.onrender.com/",
   },
+  kwartokanto: {
+    title: "KwartoKanto",
+    kind: "HTML-CSS-JavaScript / Web Project",
+    description:
+      "This project showcases a responsive web interface built with HTML, CSS, and JavaScript, designed to provide users with an intuitive experience for discovering and booking rooms.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    link: "https://kwartokanto.lester-lerios-19.workers.dev/",
+  },
+  verdeave: {
+    title: "VerdeAve",
+    kind: "REACT / FRONT-END ECOMMERCE",
+    description:
+      "A responsive ReactJS e-commerce interface built with React, JavaScript, and CSS, designed to provide users with an intuitive experience for exploring and purchasing eco-friendly products.",
+    tags: ["React", "JavaScript", "CSS", "Vercel"],
+    link: "https://verdeave.vercel.app/",
+  },
 });
 
 // Theme preference applies before first paint via the bootstrap in index.html.
